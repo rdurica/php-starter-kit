@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.5-777BB4?style=flat&amp;logo=php&amp;logoColor=white" alt="PHP 8.5"></a>
-  <a href="https://frankenphp.dev/"><img src="https://img.shields.io/badge/FrankenPHP-1.12-0EA5E9?style=flat" alt="FrankenPHP 1.12"></a>
-  <a href="https://github.com/rdurica/php-platform"><img src="https://img.shields.io/badge/php--platform-v1.1.0-6366F1?style=flat" alt="Powered by php-platform"></a>
+  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.6-777BB4?style=flat&amp;logo=php&amp;logoColor=white" alt="PHP 8.6"></a>
+  <a href="https://frankenphp.dev/"><img src="https://img.shields.io/badge/FrankenPHP-1.14-0EA5E9?style=flat" alt="FrankenPHP 1.14"></a>
+  <a href="https://github.com/rdurica/php-platform"><img src="https://img.shields.io/badge/php--platform-v1.2.0-6366F1?style=flat" alt="Powered by php-platform"></a>
   <a href="https://github.com/rdurica/php-starter-kit/actions/workflows/ci.yaml"><img src="https://github.com/rdurica/php-starter-kit/actions/workflows/ci.yaml/badge.svg" alt="Tests"></a>
   <a href="https://github.com/rdurica/php-starter-kit/actions/workflows/code-quality.yml"><img src="https://github.com/rdurica/php-starter-kit/actions/workflows/code-quality.yml/badge.svg" alt="Code Quality"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat" alt="License: MIT"></a>
@@ -55,7 +55,7 @@ git clone https://github.com/rdurica/php-starter-kit.git && cd php-starter-kit &
 
 ## Key Features
 
-- **Centralized base images (`php-platform`)** — Pulls prebuilt FrankenPHP 1.12 / PHP 8.5 Alpine images (`dev`, `ci`, `prod`) directly from GHCR with zero local base-image builds.
+- **Centralized base images (`php-platform`)** — Pulls prebuilt FrankenPHP 1.14 / PHP 8.6 Alpine images (`dev`, `ci`, `prod`) directly from GHCR with zero local base-image builds.
 - **Automated platform updates** — Preconfigured [renovate.json](renovate.json) extending `github>rdurica/php-platform//renovate-preset` (grouped PRs with auto-merge for patch/minor/digest updates when CI passes; manual review for major bumps).
 - **Hardened production runtime** — Non-root `robbyte` user (UID 1000), `expose_php = Off`, OPcache (`256M`) + tracing JIT (`128M`), Caddy `admin off`, security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), Zstd/Brotli/Gzip compression, `/up` healthcheck, and entrypoint database/Redis wait with Laravel/Symfony auto-migrations.
 - **Frontend & Vite HMR ready** — Node.js/npm preinstalled in the `dev` image; `npm run dev` starts automatically when `src/node_modules` exists, with Caddy proxying Vite assets and WebSocket HMR (`localhost:5173`).
@@ -105,13 +105,13 @@ Infrastructure (base Dockerfiles, Caddyfile, PHP INI, OPcache/JIT, entrypoints, 
 
 | Responsibility | Where it lives | How updates propagate |
 | --- | --- | --- |
-| PHP / FrankenPHP runtime, extensions, Caddy, OPcache/JIT, entrypoints | [php-platform](https://github.com/rdurica/php-platform) | Renovate PR bumps `:1.x.y-php8.5` tags in `Dockerfile` & `compose*.yaml` |
+| PHP / FrankenPHP runtime, extensions, Caddy, OPcache/JIT, entrypoints | [php-platform](https://github.com/rdurica/php-platform) | Renovate PR bumps `:1.x.y-php8.6` tags in `Dockerfile` & `compose*.yaml` |
 | Code quality, CI checks (Compose + Hadolint), and production Docker build workflows | [php-platform](https://github.com/rdurica/php-platform) | Renovate PR bumps `@v1.x.y` in caller workflows |
 | Framework tests & app-specific CI steps | [.github/workflows/ci.yaml](.github/workflows/ci.yaml) | Fully editable per application |
 | Application code & dependencies (`src/`) | This repository | Owned by the application |
 
 > [!NOTE]
-> **Explicit PHP minor version pinning:** The `-php8.5` image tag suffix keeps platform updates (`1.1.0` → `1.1.1`) automatic while preventing unintentional PHP upgrades. To adopt a newer PHP minor branch (e.g., `8.5` → `8.6`), explicitly change `-php8.5` to `-php8.6` in [build/prod/Dockerfile](build/prod/Dockerfile), [compose.yaml](compose.yaml), and [compose.ci.yaml](compose.ci.yaml).
+> **Explicit PHP minor version pinning:** The `-php8.6` image tag suffix keeps platform updates (`1.2.0` → `1.2.1`) automatic while preventing unintentional PHP upgrades. To switch or adopt another PHP minor branch (e.g., `8.5` or `8.7`), explicitly change `-php8.6` in [build/prod/Dockerfile](build/prod/Dockerfile), [compose.yaml](compose.yaml), and [compose.ci.yaml](compose.ci.yaml).
 
 ---
 
@@ -182,13 +182,13 @@ Inside `make php`, convenience aliases are preconfigured for `robbyte`: `c` (`co
 
 ### Development ([compose.yaml](compose.yaml))
 
-- Uses `ghcr.io/rdurica/php-platform/dev:1.1.0-php8.5` (Xdebug 3, Node.js/npm, Composer 2, Git, OpenSSH, Symfony CLI, Laravel installer)
+- Uses `ghcr.io/rdurica/php-platform/dev:1.2.0-php8.6` (Xdebug 3, Node.js/npm, Composer 2, Git, OpenSSH, Symfony CLI, Laravel installer)
 - Serves HTTPS & HTTP/3 on ports `80` and `443` (`https://localhost`) with automatic Vite asset & WebSocket HMR proxying
 - Isolates containers across local projects via `COMPOSE_PROJECT_NAME` in `.env` over the shared external `apps` network
 
 ### CI ([compose.ci.yaml](compose.ci.yaml))
 
-- Uses `ghcr.io/rdurica/php-platform/ci:1.1.0-php8.5` (no Xdebug or Node.js)
+- Uses `ghcr.io/rdurica/php-platform/ci:1.2.0-php8.6` (no Xdebug or Node.js)
 - Preconfigured with `APP_ENV=testing`, SQLite `:memory:`, array cache/sessions, and sync queue for fast headless test runs
 
 ---

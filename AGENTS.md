@@ -2,7 +2,7 @@
 
 ## Stack
 
-- **Backend**: PHP 8.5+, FrankenPHP 1.12 (`ghcr.io/rdurica/php-platform`)
+- **Backend**: PHP 8.6+, FrankenPHP 1.14 (`ghcr.io/rdurica/php-platform`)
 - **Frontend**: Vite, Node.js 22+
 - **Supported Frameworks**: Laravel, Symfony, Nette
 - **Database**: PostgreSQL (recommended), MySQL/MariaDB, SQLite
