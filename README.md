@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.6-777BB4?style=flat&amp;logo=php&amp;logoColor=white" alt="PHP 8.6"></a>
   <a href="https://frankenphp.dev/"><img src="https://img.shields.io/badge/FrankenPHP-1.14-0EA5E9?style=flat" alt="FrankenPHP 1.14"></a>
-  <a href="https://github.com/rdurica/php-platform"><img src="https://img.shields.io/badge/php--platform-v1.2.0-6366F1?style=flat" alt="Powered by php-platform"></a>
+  <a href="https://github.com/rdurica/php-platform"><img src="https://img.shields.io/badge/php--platform-v1.2.1-6366F1?style=flat" alt="Powered by php-platform"></a>
   <a href="https://github.com/rdurica/php-starter-kit/actions/workflows/ci.yaml"><img src="https://github.com/rdurica/php-starter-kit/actions/workflows/ci.yaml/badge.svg" alt="Tests"></a>
   <a href="https://github.com/rdurica/php-starter-kit/actions/workflows/code-quality.yml"><img src="https://github.com/rdurica/php-starter-kit/actions/workflows/code-quality.yml/badge.svg" alt="Code Quality"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat" alt="License: MIT"></a>
@@ -111,7 +111,7 @@ Infrastructure (base Dockerfiles, Caddyfile, PHP INI, OPcache/JIT, entrypoints, 
 | Application code & dependencies (`src/`) | This repository | Owned by the application |
 
 > [!NOTE]
-> **Explicit PHP minor version pinning:** The `-php8.6` image tag suffix keeps platform updates (`1.2.0` → `1.2.1`) automatic while preventing unintentional PHP upgrades. To switch or adopt another PHP minor branch (e.g., `8.5` or `8.7`), explicitly change `-php8.6` in [build/prod/Dockerfile](build/prod/Dockerfile), [compose.yaml](compose.yaml), and [compose.ci.yaml](compose.ci.yaml).
+> **Explicit PHP minor version pinning:** The `-php8.6` image tag suffix keeps platform updates (`1.2.1` → `1.2.2`) automatic while preventing unintentional PHP upgrades. To switch or adopt another PHP minor branch (e.g., `8.5` or `8.7`), explicitly change `-php8.6` in [build/prod/Dockerfile](build/prod/Dockerfile), [compose.yaml](compose.yaml), and [compose.ci.yaml](compose.ci.yaml).
 
 ---
 
@@ -182,13 +182,13 @@ Inside `make php`, convenience aliases are preconfigured for `robbyte`: `c` (`co
 
 ### Development ([compose.yaml](compose.yaml))
 
-- Uses `ghcr.io/rdurica/php-platform/dev:1.2.0-php8.6` (Xdebug 3, Node.js/npm, Composer 2, Git, OpenSSH, Symfony CLI, Laravel installer)
+- Uses `ghcr.io/rdurica/php-platform/dev:1.2.1-php8.6` (Xdebug 3, Node.js/npm, Composer 2, Git, OpenSSH, Symfony CLI, Laravel installer)
 - Serves HTTPS & HTTP/3 on ports `80` and `443` (`https://localhost`) with automatic Vite asset & WebSocket HMR proxying
 - Isolates containers across local projects via `COMPOSE_PROJECT_NAME` in `.env` over the shared external `apps` network
 
 ### CI ([compose.ci.yaml](compose.ci.yaml))
 
-- Uses `ghcr.io/rdurica/php-platform/ci:1.2.0-php8.6` (no Xdebug or Node.js)
+- Uses `ghcr.io/rdurica/php-platform/ci:1.2.1-php8.6` (no Xdebug or Node.js)
 - Preconfigured with `APP_ENV=testing`, SQLite `:memory:`, array cache/sessions, and sync queue for fast headless test runs
 
 ---
