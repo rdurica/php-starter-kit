@@ -42,11 +42,11 @@ trust-cert: ## Trust Caddy's local CA certificate (Fedora/Debian)
 	@$(DOCKER_COMP) exec frankenphp cat /data/caddy/pki/authorities/local/root.crt > /tmp/caddy-root.crt 2>/dev/null || (echo "Error: Failed to extract certificate. Is FrankenPHP running?" && exit 1)
 	@if command -v update-ca-certificates >/dev/null 2>&1; then \
 		echo "Detected Debian/Ubuntu-based system..."; \
-		sudo cp /tmp/caddy-root.crt /usr/local/share/ca-certificates/caddy-root.crt; \
+		sudo install -m 0644 /tmp/caddy-root.crt /usr/local/share/ca-certificates/caddy-root.crt; \
 		sudo update-ca-certificates; \
 	elif command -v update-ca-trust >/dev/null 2>&1; then \
 		echo "Detected Fedora/RHEL-based system..."; \
-		sudo cp /tmp/caddy-root.crt /etc/pki/ca-trust/source/anchors/caddy-root.crt; \
+		sudo install -m 0644 /tmp/caddy-root.crt /etc/pki/ca-trust/source/anchors/caddy-root.crt; \
 		sudo update-ca-trust extract; \
 	else \
 		echo "Error: Could not detect certificate management tool."; \
