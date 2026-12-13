@@ -1,4 +1,4 @@
-FROM ghcr.io/rdurica/php-platform/ci:1.2.1-php8.6 AS vendor
+FROM ghcr.io/rdurica/php-platform/ci:1.3.1-php8.6 AS vendor
 
 WORKDIR /app/src
 COPY --chown=robbyte:robbyte src/ .
@@ -9,6 +9,6 @@ RUN if [ -f composer.json ]; then \
       echo "No composer.json found; skipping Composer install"; \
     fi
 
-FROM ghcr.io/rdurica/php-platform/prod:1.2.1-php8.6
+FROM ghcr.io/rdurica/php-platform/prod:1.3.1-php8.6
 
 COPY --from=vendor --chown=robbyte:robbyte /app/src /app/src
