@@ -17,4 +17,4 @@ jobs:
       contents: read
       packages: write
       security-events: write
-    uses: rdurica/php-platform/.github/workflows/reusable-build.yaml@v1.3.2
+    uses: rdurica/php-platform/.github/workflows/reusable-build.yaml@v1.4.0

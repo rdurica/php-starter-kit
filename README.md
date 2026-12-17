@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.6-777BB4?style=flat&amp;logo=php&amp;logoColor=white" alt="PHP 8.6"></a>
   <a href="https://frankenphp.dev/"><img src="https://img.shields.io/badge/FrankenPHP-1.14-0EA5E9?style=flat" alt="FrankenPHP 1.14"></a>
-  <a href="https://github.com/rdurica/php-platform"><img src="https://img.shields.io/badge/php--platform-v1.3.2-6366F1?style=flat" alt="Powered by php-platform"></a>
+  <a href="https://github.com/rdurica/php-platform"><img src="https://img.shields.io/badge/php--platform-v1.4.0-6366F1?style=flat" alt="Powered by php-platform"></a>
   <a href="https://github.com/rdurica/php-starter-kit/actions/workflows/ci.yaml"><img src="https://github.com/rdurica/php-starter-kit/actions/workflows/ci.yaml/badge.svg" alt="Tests"></a>
   <a href="https://github.com/rdurica/php-starter-kit/actions/workflows/code-quality.yml"><img src="https://github.com/rdurica/php-starter-kit/actions/workflows/code-quality.yml/badge.svg" alt="Code Quality"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat" alt="License: MIT"></a>
@@ -60,7 +60,7 @@ git clone https://github.com/rdurica/php-starter-kit.git && cd php-starter-kit &
 - **Hardened production runtime** — Non-root `robbyte` user (UID 1000), `expose_php = Off`, OPcache (`256M`) + tracing JIT (`128M`), Caddy `admin off`, security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), Zstd/Brotli/Gzip compression, `/up` healthcheck, and entrypoint database/Redis wait with Laravel/Symfony auto-migrations.
 - **Frontend & Vite HMR ready** — Node.js/npm preinstalled in the `dev` image; `npm run dev` starts automatically when `src/node_modules` exists, with Caddy proxying Vite assets and WebSocket HMR (`localhost:5173`).
 - **One-click framework installer** — Browser-based setup wizard with real-time Composer streaming for Symfony, Laravel, and Nette.
-- **IDE & DevContainer ready** — Includes [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) and [.vscode/](.vscode) presets with Xdebug 3 (`port 9003`, `PHPSTORM`), recommended extensions, and `make down` on folder close.
+- **IDE & DevContainer ready** — Includes [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) and [.vscode/](.vscode) presets with tasks, recommended extensions, and `make down` on folder close.
 - **Customizable CI/CD** — Shared reusable workflows for code quality, Compose/Hadolint checks, and GHCR production builds with Trivy scanning, alongside an editable [ci.yaml](.github/workflows/ci.yaml) for application tests.
 
 ---
@@ -129,7 +129,7 @@ Infrastructure (base Dockerfiles, Caddyfile, PHP INI, OPcache/JIT, entrypoints, 
 │       ├── ci.yaml             # Reusable CI checks + customizable Framework Tests
 │       ├── code-quality.yml    # Compose, frontend lint/typecheck, PHPStan/CS Fixer
 │       └── template-setup.yml  # One-time template placeholder rename on first push
-├── .vscode/                    # Xdebug launch config, tasks, and extension picks
+├── .vscode/                    # Tasks, settings, and extension picks
 ├── build/
 │   └── prod/
 │       └── Dockerfile          # Thin multi-stage production image (ci → prod)
@@ -182,13 +182,13 @@ Inside `make php`, convenience aliases are preconfigured for `robbyte`: `c` (`co
 
 ### Development ([compose.yaml](compose.yaml))
 
-- Uses `ghcr.io/rdurica/php-platform/dev:1.3.2-php8.6` (Xdebug 3, Node.js/npm, Composer 2, Git, OpenSSH, Symfony CLI, Laravel installer)
+- Uses `ghcr.io/rdurica/php-platform/dev:1.4.0-php8.6` (Node.js/npm, Composer 2, Git, OpenSSH, Symfony CLI, Laravel installer)
 - Serves HTTPS & HTTP/3 on ports `80` and `443` (`https://localhost`) with automatic Vite asset & WebSocket HMR proxying
 - Isolates containers across local projects via `COMPOSE_PROJECT_NAME` in `.env` over the shared external `apps` network
 
 ### CI ([compose.ci.yaml](compose.ci.yaml))
 
-- Uses `ghcr.io/rdurica/php-platform/ci:1.3.2-php8.6` (no Xdebug or Node.js)
+- Uses `ghcr.io/rdurica/php-platform/ci:1.4.0-php8.6` (no Node.js)
 - Preconfigured with `APP_ENV=testing`, SQLite `:memory:`, array cache/sessions, and sync queue for fast headless test runs
 
 ---
